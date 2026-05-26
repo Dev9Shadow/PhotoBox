@@ -13,5 +13,6 @@ export function loadPicture(idPicture: number | string): Promise<any> {
         }))
         .catch((error) => {
             console.error("Erreur lors du chargement de la photo :", error);
+            throw error;
         });
 }
