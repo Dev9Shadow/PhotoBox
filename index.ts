@@ -1,5 +1,12 @@
 ﻿import { loadPicture } from "./lib/photoloader.js";
 
+function getPicture(id: number | string): void {
+    loadPicture(id).then((photo) => {
+        console.log("Titre :", photo.titre);
+        console.log("Type :", photo.type);
+        console.log("URL :", photo.imageUrl);
+    });
+}
+
 const hash = window.location.hash;
-const id = hash ? hash.substring(1) : 105;
-loadPicture(id).then((photo) => { console.log(photo); });
+getPicture(hash ? hash.substring(1) : 105);
