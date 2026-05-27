@@ -15,6 +15,6 @@ export function displayCategorie(data: any): void {
 
 export function displayCommentaires(data: any): void {
     const list = document.getElementById("les_commentaires") as HTMLElement;
-    const comments: any[] = data ?? [];
+    const comments: any[] = data.comments ?? [];
     list.innerHTML = comments.map((c) => `<li>(${c.pseudo}) ${c.content}</li>`).join("");
 }
