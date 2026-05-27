@@ -7,3 +7,8 @@ export function displayPicture(photo: any): void {
     const container = document.getElementById("la_photo") as HTMLElement;
     container.innerHTML = html;
 }
+
+export function displayCategorie(data: any): void {
+    const el = document.getElementById("la_categorie") as HTMLElement;
+    el.textContent = "categorie : " + data.nom;
+}
