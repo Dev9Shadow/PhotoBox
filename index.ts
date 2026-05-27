@@ -1,10 +1,10 @@
 ﻿import { loadPicture } from "./lib/photoloader.js";
+import { displayPicture } from "./lib/ui.js";
 
 function getPicture(id: number | string): void {
     loadPicture(id).then((photo) => {
         console.log("Titre :", photo.titre);
-        console.log("Type :", photo.type);
-        console.log("URL :", photo.imageUrl);
+        displayPicture(photo);
     });
 }
 

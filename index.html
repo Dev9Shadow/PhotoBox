@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <title>Photobox - TD7</title>
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
 <main id="photo">
 <h1 id="photo_titre">Photo</h1>
 <section id="la_photo"></section>
 </main>
+<script id="photoTemplate" type="text/x-handlebars-template">
+  <img src="{{imageUrl}}" alt="{{titre}}">
+  <h4>{{titre}}</h4>
+  <p>{{descr}}</p>
+  <p>{{type}}, {{width}}x{{height}}</p>
+</script>
 <script src="js/index.js" defer></script>
 </body>
 </html>
