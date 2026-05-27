@@ -16,3 +16,16 @@ export function loadPicture(idPicture: number | string): Promise<any> {
             throw error;
         });
 }
+
+export function loadResource(uri: string): Promise<any> {
+    const url = uri.startsWith("http") ? uri : IMAGE_BASE_URL + uri;
+    return fetch(url, { credentials: "include" })
+        .then((response) => {
+            if (!response.ok) { throw new Error(`Erreur HTTP : ${response.status}`); }
+            return response.json();
+        })
+        .catch((error) => {
+            console.error("Erreur loadResource :", error);
+            throw error;
+        });
+}
