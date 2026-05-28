@@ -1,6 +1,6 @@
 ﻿import { loadPicture, loadResource } from "./lib/photoloader.js";
 import { displayPicture, displayCategorie, displayCommentaires } from "./lib/ui.js";
-import { load } from "./lib/gallery.js";
+import { load, next, prev, first, last } from "./lib/gallery.js";
 import { display_galerie } from "./lib/gallery_ui.js";
 
 async function loadCategoriePicture(photo: any): Promise<any> {
@@ -25,4 +25,20 @@ getPicture(hash ? hash.substring(1) : 105);
 
 document.getElementById("btn_load")?.addEventListener("click", () => {
     load().then((data) => display_galerie(data));
+});
+
+document.getElementById("btn_next")?.addEventListener("click", () => {
+    next()?.then((data) => display_galerie(data));
+});
+
+document.getElementById("btn_prev")?.addEventListener("click", () => {
+    prev()?.then((data) => display_galerie(data));
+});
+
+document.getElementById("btn_first")?.addEventListener("click", () => {
+    first()?.then((data) => display_galerie(data));
+});
+
+document.getElementById("btn_last")?.addEventListener("click", () => {
+    last()?.then((data) => display_galerie(data));
 });
