@@ -10,3 +10,11 @@ function loadPage(href: string): Promise<any> {
 export function load(): Promise<any> {
     return loadPage(`${API_BASE_URL}/photos`);
 }
+
+export function next(): Promise<any> | null {
+    return currentData?.links?.next ? loadPage(currentData.links.next.href) : null;
+}
+
+export function prev(): Promise<any> | null {
+    return currentData?.links?.prev ? loadPage(currentData.links.prev.href) : null;
+}
