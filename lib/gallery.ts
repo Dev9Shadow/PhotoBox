@@ -18,3 +18,11 @@ export function next(): Promise<any> | null {
 export function prev(): Promise<any> | null {
     return currentData?.links?.prev ? loadPage(currentData.links.prev.href) : null;
 }
+
+export function first(): Promise<any> | null {
+    return currentData?.links?.first ? loadPage(currentData.links.first.href) : null;
+}
+
+export function last(): Promise<any> | null {
+    return currentData?.links?.last ? loadPage(currentData.links.last.href) : null;
+}
