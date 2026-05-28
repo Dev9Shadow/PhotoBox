@@ -14,9 +14,18 @@ function loadCommentairesPicture(photo: any): Promise<any> {
 
 function getPicture(id: number | string): void {
     loadPicture(id).then((photo) => {
+        console.log("Titre :", photo.titre);
+        console.log("Type :", photo.type);
+        console.log("URL :", photo.imageUrl);
         displayPicture(photo);
-        loadCategoriePicture(photo).then((cat) => { displayCategorie(cat); });
-        loadCommentairesPicture(photo).then((data) => { displayCommentaires(data); });
+        loadCategoriePicture(photo).then((cat) => {
+            console.log("Categorie :", cat);
+            displayCategorie(cat);
+        });
+        loadCommentairesPicture(photo).then((data) => {
+            console.log("Commentaires :", data);
+            displayCommentaires(data);
+        });
     });
 }
 
@@ -41,4 +50,11 @@ document.getElementById("btn_first")?.addEventListener("click", () => {
 
 document.getElementById("btn_last")?.addEventListener("click", () => {
     last()?.then((data) => display_galerie(data));
+});
+
+document.getElementById("la_galerie")?.addEventListener("click", (e) => {
+    const vignette = (e.target as HTMLElement).closest(".vignette") as HTMLElement;
+    if (!vignette) return;
+    const id = vignette.dataset.photoid;
+    if (id) getPicture(id);
 });
