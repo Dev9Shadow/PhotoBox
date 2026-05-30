@@ -2,6 +2,7 @@
 import { displayPicture, displayCategorie, displayCommentaires } from "./lib/ui.js";
 import { load, next, prev, first, last } from "./lib/gallery.js";
 import { display_galerie } from "./lib/gallery_ui.js";
+import { openLightbox, closeLightbox, nextPhoto, prevPhoto } from "./lib/lightbox.js";
 
 async function loadCategoriePicture(photo: any): Promise<any> {
     const data = await loadResource(photo.links.categorie.href);
@@ -56,5 +57,12 @@ document.getElementById("la_galerie")?.addEventListener("click", (e) => {
     const vignette = (e.target as HTMLElement).closest(".vignette") as HTMLElement;
     if (!vignette) return;
     const id = vignette.dataset.photoid;
-    if (id) getPicture(id);
+    if (!id) return;
+    const allIds = Array.from(document.querySelectorAll<HTMLElement>(".vignette[data-photoid]"))
+        .map((el) => el.dataset.photoid as string);
+    openLightbox(allIds, id);
 });
+
+document.getElementById("lightbox_close")?.addEventListener("click", closeLightbox);
+document.getElementById("lightbox_prev")?.addEventListener("click", prevPhoto);
+document.getElementById("lightbox_next")?.addEventListener("click", nextPhoto);
