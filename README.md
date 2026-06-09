@@ -1,6 +1,6 @@
 ﻿# PhotoBox
 
-**Auteur :** Romain Santilli
+**Auteurs :** Romain Santilli, Eliot Schmitt, Erdal Cinar, Matteo Peiro
 
 ## Description
 
